@@ -1,0 +1,710 @@
+/* Neon Nights Arcade - Retro Styling */
+:root {
+    --neon-pink: #ff10f0;
+    --neon-cyan: #00ffff;
+    --neon-yellow: #ffff00;
+    --neon-green: #39ff14;
+    --neon-orange: #ff6600;
+    --dark-bg: #0a0a0a;
+    --darker-bg: #050505;
+    --grid-color: #1a1a1a;
+    --text-primary: #ffffff;
+    --text-secondary: #cccccc;
+    --text-accent: #ff10f0;
+    --retro-purple: #8a2be2;
+    --game-card-bg: rgba(26, 26, 26, 0.8);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Orbitron', monospace;
+    background: var(--dark-bg);
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Enhanced scanlines for arcade feel */
+.scanlines {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        transparent 50%, 
+        rgba(0, 255, 255, 0.02) 50%
+    );
+    background-size: 100% 3px;
+    pointer-events: none;
+    z-index: 1000;
+    animation: flicker 0.12s infinite linear alternate;
+}
+
+@keyframes flicker {
+    0% { opacity: 1; }
+    100% { opacity: 0.97; }
+}
+
+/* Arcade-style grid background */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(rgba(57, 255, 20, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(57, 255, 20, 0.1) 1px, transparent 1px);
+    background-size: 40px 40px;
+    z-index: -1;
+    animation: arcade-grid 15s linear infinite;
+}
+
+@keyframes arcade-grid {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(40px, 40px); }
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+    position: relative;
+    z-index: 10;
+}
+
+/* Header/Hero Section */
+.hero {
+    text-align: center;
+    padding: 4rem 0 6rem 0;
+}
+
+.logo {
+    margin-bottom: 3rem;
+}
+
+.logo-text {
+    font-family: 'Orbitron', monospace;
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: var(--neon-pink);
+    text-shadow: 
+        0 0 10px var(--neon-pink),
+        0 0 20px var(--neon-pink),
+        0 0 40px var(--neon-pink),
+        0 0 60px var(--neon-pink);
+    letter-spacing: 0.2em;
+    animation: arcade-pulse 2s ease-in-out infinite alternate;
+}
+
+.logo-subtitle {
+    font-family: 'Courier Prime', monospace;
+    font-size: 1rem;
+    color: var(--neon-green);
+    letter-spacing: 0.3em;
+    margin-top: 0.5rem;
+    text-shadow: 0 0 10px var(--neon-green);
+}
+
+@keyframes arcade-pulse {
+    from {
+        text-shadow: 
+            0 0 10px var(--neon-pink),
+            0 0 20px var(--neon-pink),
+            0 0 40px var(--neon-pink),
+            0 0 60px var(--neon-pink);
+        transform: scale(1);
+    }
+    to {
+        text-shadow: 
+            0 0 15px var(--neon-pink),
+            0 0 25px var(--neon-pink),
+            0 0 50px var(--neon-pink),
+            0 0 80px var(--neon-pink);
+        transform: scale(1.02);
+    }
+}
+
+.main-title {
+    font-size: 4rem;
+    font-weight: 700;
+    margin: 2rem 0;
+    line-height: 1.2;
+}
+
+/* Enhanced glitch effect for arcade */
+.glitch {
+    position: relative;
+    display: block;
+    margin-bottom: 1rem;
+    color: var(--text-primary);
+}
+
+.glitch::before,
+.glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.glitch::before {
+    animation: glitch-1 0.3s infinite;
+    color: var(--neon-cyan);
+    z-index: -1;
+}
+
+.glitch::after {
+    animation: glitch-2 0.3s infinite;
+    color: var(--neon-yellow);
+    z-index: -2;
+}
+
+@keyframes glitch-1 {
+    0%, 14%, 15%, 49%, 50%, 99%, 100% {
+        transform: translate(0);
+    }
+    15%, 49% {
+        transform: translate(-3px, 2px);
+    }
+}
+
+@keyframes glitch-2 {
+    0%, 20%, 21%, 62%, 63%, 99%, 100% {
+        transform: translate(0);
+    }
+    21%, 62% {
+        transform: translate(3px, -2px);
+    }
+}
+
+.neon {
+    color: var(--neon-cyan);
+    text-shadow: 
+        0 0 10px var(--neon-cyan),
+        0 0 20px var(--neon-cyan),
+        0 0 40px var(--neon-cyan),
+        0 0 80px var(--neon-cyan);
+    animation: neon-flicker 1.8s infinite alternate;
+}
+
+.neon-green {
+    color: var(--neon-green);
+    text-shadow: 
+        0 0 10px var(--neon-green),
+        0 0 20px var(--neon-green),
+        0 0 40px var(--neon-green);
+}
+
+.neon-yellow {
+    color: var(--neon-yellow);
+    text-shadow: 
+        0 0 10px var(--neon-yellow),
+        0 0 20px var(--neon-yellow),
+        0 0 40px var(--neon-yellow);
+}
+
+.neon-pink {
+    color: var(--neon-pink);
+    text-shadow: 
+        0 0 10px var(--neon-pink),
+        0 0 20px var(--neon-pink),
+        0 0 40px var(--neon-pink);
+}
+
+.tagline {
+    font-size: 1.3rem;
+    color: var(--text-secondary);
+    margin: 2rem 0 3rem 0;
+    font-family: 'Courier Prime', monospace;
+}
+
+/* Arcade-style buttons */
+.cta-buttons {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 1.2rem 2.5rem;
+    font-family: 'Orbitron', monospace;
+    font-weight: 700;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    border: 3px solid;
+    background: transparent;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+    transform: skew(-5deg);
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: -3px;
+    left: -3px;
+    right: -3px;
+    bottom: -3px;
+    background: linear-gradient(45deg, transparent, currentColor, transparent);
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.btn:hover::before {
+    opacity: 0.2;
+}
+
+.btn-primary {
+    color: var(--neon-green);
+    border-color: var(--neon-green);
+    box-shadow: 
+        inset 0 0 0 0 var(--neon-green),
+        0 0 15px var(--neon-green);
+}
+
+.btn-primary:hover {
+    color: var(--dark-bg);
+    box-shadow: 
+        inset 300px 0 0 0 var(--neon-green),
+        0 0 25px var(--neon-green);
+    transform: skew(-5deg) translateY(-3px);
+}
+
+.btn-secondary {
+    color: var(--neon-yellow);
+    border-color: var(--neon-yellow);
+    box-shadow: 
+        inset 0 0 0 0 var(--neon-yellow),
+        0 0 15px var(--neon-yellow);
+}
+
+.btn-secondary:hover {
+    color: var(--dark-bg);
+    box-shadow: 
+        inset 300px 0 0 0 var(--neon-yellow),
+        0 0 25px var(--neon-yellow);
+    transform: skew(-5deg) translateY(-3px);
+}
+
+/* Section titles */
+.section-title {
+    font-size: 2.5rem;
+    text-align: center;
+    margin: 4rem 0 2rem 0;
+    font-weight: 900;
+}
+
+/* Game Grid */
+.games {
+    padding: 4rem 0;
+}
+
+.game-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.game-card {
+    background: var(--game-card-bg);
+    border: 2px solid var(--neon-cyan);
+    padding: 2rem;
+    text-align: center;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+    transform: perspective(1000px) rotateX(5deg);
+}
+
+.game-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent, rgba(0, 255, 255, 0.1), transparent);
+    transform: rotate(45deg);
+    transition: transform 0.6s ease;
+    z-index: 1;
+}
+
+.game-card:hover::before {
+    transform: rotate(45deg) translate(100%, 100%);
+}
+
+.game-card:hover {
+    transform: perspective(1000px) rotateX(0deg) translateY(-10px);
+    box-shadow: 
+        0 20px 40px rgba(0, 255, 255, 0.3),
+        inset 0 0 20px rgba(0, 255, 255, 0.1);
+    border-color: var(--neon-pink);
+}
+
+.game-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    position: relative;
+    z-index: 2;
+}
+
+.game-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    color: var(--neon-cyan);
+    position: relative;
+    z-index: 2;
+}
+
+.game-card p {
+    color: var(--text-secondary);
+    font-family: 'Courier Prime', monospace;
+    margin-bottom: 1rem;
+    position: relative;
+    z-index: 2;
+}
+
+.year {
+    background: var(--neon-pink);
+    color: var(--dark-bg);
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: inline-block;
+    position: relative;
+    z-index: 2;
+}
+
+/* Info Section */
+.info-section {
+    padding: 4rem 0;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.info-card {
+    background: linear-gradient(135deg, rgba(57, 255, 20, 0.1), rgba(255, 255, 0, 0.1));
+    border: 2px solid;
+    padding: 2rem;
+    border-radius: 10px;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+.info-card.location {
+    border-color: var(--neon-green);
+}
+
+.info-card.hours {
+    border-color: var(--neon-yellow);
+}
+
+.info-card.pricing {
+    border-color: var(--neon-pink);
+}
+
+.info-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.schedule div, .price-list div {
+    padding: 0.5rem 0;
+    font-family: 'Courier Prime', monospace;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.schedule div:last-child, .price-list div:last-child {
+    border-bottom: none;
+}
+
+.special {
+    color: var(--neon-yellow) !important;
+    font-weight: 700 !important;
+    text-shadow: 0 0 10px var(--neon-yellow);
+}
+
+.transit {
+    font-size: 0.9rem;
+    color: var(--neon-green);
+    margin-top: 1rem;
+    font-family: 'Courier Prime', monospace;
+}
+
+/* Events Section */
+.events {
+    padding: 4rem 0;
+}
+
+.event-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.event-card {
+    background: linear-gradient(135deg, rgba(255, 16, 240, 0.15), rgba(0, 255, 255, 0.15));
+    border: 2px solid var(--neon-orange);
+    padding: 2rem;
+    border-radius: 10px;
+    text-align: center;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.event-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 15px 30px rgba(255, 102, 0, 0.4);
+}
+
+.event-date {
+    background: var(--neon-orange);
+    color: var(--dark-bg);
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    font-weight: 900;
+    font-size: 0.9rem;
+    display: inline-block;
+    margin-bottom: 1rem;
+}
+
+.event-card h4 {
+    font-size: 1.4rem;
+    color: var(--neon-cyan);
+    margin-bottom: 0.5rem;
+}
+
+.event-prize {
+    color: var(--neon-yellow);
+    font-weight: 700;
+    margin-top: 1rem;
+    font-family: 'Courier Prime', monospace;
+}
+
+/* Contact Section */
+.contact {
+    padding: 4rem 0;
+}
+
+.contact-info {
+    max-width: 600px;
+    margin: 2rem auto;
+}
+
+.contact-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--grid-color);
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.contact-label {
+    font-weight: 700;
+    color: var(--neon-pink);
+    font-family: 'Orbitron', monospace;
+}
+
+.contact-value {
+    color: var(--text-secondary);
+    font-family: 'Courier Prime', monospace;
+}
+
+.social-links {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.social-link {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-family: 'Orbitron', monospace;
+    font-weight: 700;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.social-link:hover {
+    color: var(--neon-cyan);
+    text-shadow: 0 0 10px var(--neon-cyan);
+    transform: translateY(-2px);
+}
+
+/* Footer */
+.footer {
+    padding: 3rem 0;
+    border-top: 2px solid var(--grid-color);
+    margin-top: 4rem;
+    text-align: center;
+}
+
+.footer-content p {
+    font-family: 'Courier Prime', monospace;
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+}
+
+.footer-tagline {
+    font-family: 'Orbitron', monospace;
+    color: var(--neon-green);
+    font-size: 0.9rem;
+}
+
+.pixel-heart {
+    color: var(--neon-pink);
+    text-shadow: 0 0 10px var(--neon-pink);
+    animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+/* Floating tokens animation */
+.floating-tokens {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.token {
+    position: absolute;
+    font-size: 2rem;
+    opacity: 0.3;
+    animation: float 8s infinite linear;
+}
+
+.token:nth-child(1) {
+    left: 10%;
+    animation-delay: 0s;
+    animation-duration: 8s;
+}
+
+.token:nth-child(2) {
+    left: 25%;
+    animation-delay: 2s;
+    animation-duration: 10s;
+}
+
+.token:nth-child(3) {
+    left: 50%;
+    animation-delay: 4s;
+    animation-duration: 9s;
+}
+
+.token:nth-child(4) {
+    left: 75%;
+    animation-delay: 6s;
+    animation-duration: 11s;
+}
+
+.token:nth-child(5) {
+    left: 90%;
+    animation-delay: 1s;
+    animation-duration: 7s;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+    10%, 90% {
+        opacity: 0.3;
+    }
+    100% {
+        transform: translateY(-10vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .main-title {
+        font-size: 2.5rem;
+    }
+    
+    .logo-text {
+        font-size: 2.5rem;
+    }
+    
+    .cta-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .btn {
+        width: 100%;
+        max-width: 280px;
+    }
+    
+    .game-grid, .info-grid, .event-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .contact-item {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .container {
+        padding: 1rem;
+    }
+    
+    .section-title {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .main-title {
+        font-size: 2rem;
+    }
+    
+    .logo-text {
+        font-size: 2rem;
+    }
+    
+    .tagline {
+        font-size: 1rem;
+    }
+    
+    .logo-subtitle {
+        font-size: 0.8rem;
+    }
+}
